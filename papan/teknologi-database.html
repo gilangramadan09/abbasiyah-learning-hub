@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1800">
+<title>Teknologi & Database · Abbasiyah Learning Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7A5A1F}a:hover{color:#2B2520}
+</style>
+<style>
+.papan-bar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;
+justify-content:space-between;padding:10px 20px;background:#1A2747;color:#F6EFE3;
+font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:14px;line-height:20px}
+.papan-bar a{color:#D2A256;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.papan-bar a:hover{color:#F6EFE3}
+.papan-bar .papan-judul{font-weight:700;color:#F6EFE3}
+.papan-bar .papan-arah{display:flex;gap:20px}
+</style>
+</head>
+<body>
+<nav class="papan-bar" aria-label="Navigasi papan"><a href="../index.html">← Semua papan</a><span class="papan-judul">Teknologi & Database</span><span class="papan-arah"><a href="dashboard-siswa-ponsel.html">← Dashboard Siswa (ponsel)</a></span></nav>
+<div style="width: 1800px; min-height: 3700px; box-sizing: border-box; background: #F6EFE3; color: #2B2520; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; padding: 72px 80px; display: flex; flex-direction: column; gap: 56px">
+
+<header style="display: flex; flex-direction: column; gap: 14px; max-width: 1200px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #7A5A1F">TAHAP 1 · RENCANA TEKNOLOGI &amp; DATABASE</div>
+<h1 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 52px; line-height: 1.1; font-weight: 700">Next.js + Supabase, dengan hak akses dijaga di database</h1>
+<p style="margin: 0; font-size: 18px; line-height: 30px; color: #6A5F54">Pengecekan role di halaman hanya untuk kenyamanan. Penjaga sebenarnya adalah Row Level Security: siswa tidak bisa membaca data guru atau kunci jawaban, walau mengubah URL atau memanggil API langsung.</p>
+</header>
+
+<!-- STACK -->
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.14em; color: #7A5A1F">01</span><h2 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 34px; font-weight: 600">Stack</h2></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div style="background: #1A2747; color: #F6EFE3; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D2A256">FRONTEND</span><b style="font-size: 18px">Next.js (App Router) + React</b><span style="font-size: 14px; line-height: 21px; color: #DCCBAE">Satu rute per halaman; materi dirender di server agar cepat dibuka di ponsel.</span></div>
+<div style="background: #1A2747; color: #F6EFE3; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D2A256">STYLING</span><b style="font-size: 18px">Tailwind CSS</b><span style="font-size: 14px; line-height: 21px; color: #DCCBAE">Warna, tipe, dan jarak dari papan Konsep dijadikan token tema.</span></div>
+<div style="background: #1A2747; color: #F6EFE3; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D2A256">AUTENTIKASI</span><b style="font-size: 18px">Supabase Auth</b><span style="font-size: 14px; line-height: 21px; color: #DCCBAE">Email + sandi, verifikasi email, reset sandi. Sandi di-hash oleh Supabase, tidak pernah disimpan di tabel kita.</span></div>
+<div style="background: #1A2747; color: #F6EFE3; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D2A256">DATABASE</span><b style="font-size: 18px">PostgreSQL + RLS</b><span style="font-size: 14px; line-height: 21px; color: #DCCBAE">Kebijakan per tabel; penilaian kuis lewat fungsi di server.</span></div>
+<div style="background: #FCF8F1; border: 1px solid #DCCBAE; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #7A5A1F">BERKAS</span><b style="font-size: 18px">Supabase Storage</b><span style="font-size: 14px; line-height: 21px; color: #6A5F54">Gambar berlisensi beserta keterangan sumber. Video cukup tautan (mis. YouTube) di slot yang diisi guru.</span></div>
+<div style="background: #FCF8F1; border: 1px solid #DCCBAE; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #7A5A1F">PETA</span><b style="font-size: 18px">MapLibre GL atau Leaflet</b><span style="font-size: 14px; line-height: 21px; color: #6A5F54">Peta dasar netral + titik GeoJSON dari artikel. Area kekuasaan hanya bila ada rujukan, berlabel “ilustrasi”.</span></div>
+<div style="background: #FCF8F1; border: 1px solid #DCCBAE; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #7A5A1F">ANIMASI</span><b style="font-size: 18px">Framer Motion</b><span style="font-size: 14px; line-height: 21px; color: #6A5F54">Transisi ringan; dimatikan otomatis bila perangkat meminta gerak dikurangi.</span></div>
+<div style="background: #FCF8F1; border: 1px solid #DCCBAE; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #7A5A1F">HOSTING</span><b style="font-size: 18px">Vercel + Supabase</b><span style="font-size: 14px; line-height: 21px; color: #6A5F54">Frontend di Vercel, database dan auth di Supabase. Paket dan biaya dicek ulang saat Tahap 4.</span></div>
+</div>
+</section>
+
+<!-- RUTE -->
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.14em; color: #7A5A1F">02</span><h2 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 34px; font-weight: 600">Rute dan penjaganya</h2></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div style="background: #FCF8F1; border: 1px solid #DCCBAE; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px">
+<b style="font-size: 17px">Publik</b>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 26px">/<br>/masuk<br>/daftar<br>/lupa-password<br>/reset-password</div>
+<span style="font-size: 13px; line-height: 20px; color: #6A5F54">Pengguna yang sudah masuk dialihkan ke dashboard sesuai role.</span>
+</div>
+<div style="background: #FCF8F1; border: 2px solid #D2A256; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px">
+<b style="font-size: 17px">Siswa · role = siswa</b>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 26px">/siswa<br>/siswa/belajar/[bab]<br>/siswa/timeline · /siswa/peta · /siswa/video<br>/siswa/kuis · /siswa/kuis/[id]<br>/siswa/game · /siswa/game/[slug]<br>/siswa/pencapaian · /siswa/profil</div>
+</div>
+<div style="background: #2E4F95; color: #F6EFE3; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px">
+<b style="font-size: 17px">Guru · role = guru</b>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 26px">/guru<br>/guru/sumber · /guru/presentasi/[bab]<br>/guru/kuis · /guru/kuis/[id]<br>/guru/game<br>/guru/siswa · /guru/siswa/[id]<br>/guru/profil</div>
+</div>
+</div>
+<div style="background: #1A2747; color: #F6EFE3; border-radius: 16px; padding: 20px 24px; font-size: 15px; line-height: 24px"><b style="color: #D2A256">Lapisan penjaga:</b> (1) middleware Next.js memeriksa sesi dan role, lalu mengalihkan siswa yang membuka /guru ke /siswa; (2) setiap query tetap melewati RLS, jadi walau halaman terbuka, datanya kosong bagi yang tidak berhak.</div>
+</section>
+
+<!-- SKEMA -->
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.14em; color: #7A5A1F">03</span><h2 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 34px; font-weight: 600">Skema tabel</h2><span style="font-size: 15px; color: #6A5F54">9 tabel dari prompt + 3 tabel tambahan usulan (bertanda garis putus). → menandai relasi ke tabel lain.</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; font-size: 13px; line-height: 21px">
+
+<div style="background: #FCF8F1; border: 1px solid #DCCBAE; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<b style="font-family: 'IBM Plex Mono', monospace; font-size: 16px">profiles</b><span style="color: #6A5F54">Satu baris per akun.</span>
+<div style="font-family: 'IBM Plex Mono', monospace; border-top: 1px solid #E9DEC9; padding-top: 8px">id uuid PK → auth.users<br>full_name text<br>role siswa | guru | admin<br>class_id uuid → classes<br>created_at timestamptz</div>
+<span style="color: #6A5F54">Dibuat otomatis oleh trigger saat registrasi, selalu role = siswa.</span>
+</div>
+
+<div style="background: #FCF8F1; border: 1px solid #DCCBAE; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<b style="font-family: 'IBM Plex Mono', monospace; font-size: 16px">classes</b><span style="color: #6A5F54">Pengelompokan siswa per kelas.</span>
+<div style="font-family: 'IBM Plex Mono', monospace; border-top: 1px solid #E9DEC9; padding-top: 8px">id uuid PK<br>name text (mis. VIII-A)<br>teacher_id uuid → profiles<br>join_code text unik<br>created_at timestamptz</div>
+<span style="color: #6A5F54">Siswa bergabung dengan kode kelas dari guru setelah mendaftar.</span>
+</div>
+
+<div style="background: #FCF8F1; border: 1px solid #DCCBAE; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<b style="font-family: 'IBM Plex Mono', monospace; font-size: 16px">learning_materials</b><span style="color: #6A5F54">Tujuh bab dan isinya.</span>
+<div style="font-family: 'IBM Plex Mono', monospace; border-top: 1px solid #E9DEC9; padding-top: 8px">id uuid PK<br>chapter_no int 1–7<br>slug, title text<br>objectives jsonb<br>body jsonb (blok materi)<br>summary text<br>reflection_questions jsonb<br>source_status artikel | pdf | tambahan<br>is_published bool</div>
+</div>
+
+<div style="background: #FCF8F1; border: 1px solid #DCCBAE; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<b style="font-family: 'IBM Plex Mono', monospace; font-size: 16px">learning_progress</b><span style="color: #6A5F54">Posisi baca siswa per bab.</span>
+<div style="font-family: 'IBM Plex Mono', monospace; border-top: 1px solid #E9DEC9; padding-top: 8px">student_id → profiles<br>material_id → learning_materials<br>  (PK gabungan)<br>status belum | dibaca | selesai<br>last_section int<br>completed_at timestamptz</div>
+</div>
+
+<div style="background: #FCF8F1; border: 1px solid #DCCBAE; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<b style="font-family: 'IBM Plex Mono', monospace; font-size: 16px">quizzes</b><span style="color: #6A5F54">Bank kuis, lima kategori.</span>
+<div style="font-family: 'IBM Plex Mono', monospace; border-top: 1px solid #E9DEC9; padding-top: 8px">id uuid PK<br>title text<br>category pendirian | tokoh_khalifah<br>  | kejayaan | kemunduran | evaluasi<br>chapter_id → learning_materials<br>created_by → profiles</div>
+</div>
+
+<div style="background: #FCF8F1; border: 1px solid #DCCBAE; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<b style="font-family: 'IBM Plex Mono', monospace; font-size: 16px">quiz_questions</b><span style="color: #6A5F54">Soal tanpa kunci jawaban.</span>
+<div style="font-family: 'IBM Plex Mono', monospace; border-top: 1px solid #E9DEC9; padding-top: 8px">id uuid PK<br>quiz_id → quizzes<br>type pilihan_ganda | benar_salah<br>  | mencocokkan | mengurutkan<br>  | identifikasi<br>prompt text · options jsonb<br>media_url text<br>explanation text · sort_order int</div>
+</div>
+
+<div style="background: #FCF8F1; border: 1.5px dashed #7A5A1F; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<b style="font-family: 'IBM Plex Mono', monospace; font-size: 16px">quiz_answer_keys</b><span style="color: #7A5A1F; font-weight: 600">Tambahan usulan</span>
+<div style="font-family: 'IBM Plex Mono', monospace; border-top: 1px solid #E9DEC9; padding-top: 8px">question_id PK → quiz_questions<br>answer jsonb</div>
+<span style="color: #6A5F54">Dipisah dari soal agar kunci tidak pernah terkirim ke peramban siswa. Hanya guru dan fungsi penilai yang bisa membacanya.</span>
+</div>
+
+<div style="background: #FCF8F1; border: 1.5px dashed #7A5A1F; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<b style="font-family: 'IBM Plex Mono', monospace; font-size: 16px">class_activities</b><span style="color: #7A5A1F; font-weight: 600">Tambahan usulan</span>
+<div style="font-family: 'IBM Plex Mono', monospace; border-top: 1px solid #E9DEC9; padding-top: 8px">id uuid PK<br>class_id → classes<br>kind kuis | game<br>quiz_id → quizzes (bila kuis)<br>game_id → games (bila game)<br>status draf | dibuka | ditutup<br>time_limit_sec int (opsional)<br>opens_at, closes_at</div>
+<span style="color: #6A5F54">Guru membuka kuis atau game per kelas, jadi VIII-A dan VIII-B bisa berbeda jadwal.</span>
+</div>
+
+<div style="background: #FCF8F1; border: 1px solid #DCCBAE; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<b style="font-family: 'IBM Plex Mono', monospace; font-size: 16px">quiz_attempts</b><span style="color: #6A5F54">Satu pengerjaan kuis.</span>
+<div style="font-family: 'IBM Plex Mono', monospace; border-top: 1px solid #E9DEC9; padding-top: 8px">id uuid PK<br>activity_id → class_activities<br>student_id → profiles<br>answers jsonb<br>correct_count, total int<br>score numeric<br>started_at, submitted_at</div>
+<span style="color: #6A5F54">Ditulis hanya oleh fungsi submit_quiz di server.</span>
+</div>
+
+<div style="background: #FCF8F1; border: 1px solid #DCCBAE; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<b style="font-family: 'IBM Plex Mono', monospace; font-size: 16px">games</b><span style="color: #6A5F54">Tiga permainan edukatif.</span>
+<div style="font-family: 'IBM Plex Mono', monospace; border-top: 1px solid #E9DEC9; padding-top: 8px">id uuid PK<br>slug, title text<br>genre text<br>config jsonb (skenario, pilihan,<br>  penjelasan sejarah)</div>
+</div>
+
+<div style="background: #FCF8F1; border: 1px solid #DCCBAE; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<b style="font-family: 'IBM Plex Mono', monospace; font-size: 16px">game_scores</b><span style="color: #6A5F54">Skor per sesi permainan.</span>
+<div style="font-family: 'IBM Plex Mono', monospace; border-top: 1px solid #E9DEC9; padding-top: 8px">id uuid PK<br>game_id → games<br>student_id → profiles<br>score int<br>badges jsonb<br>played_at timestamptz</div>
+</div>
+
+<div style="background: #FCF8F1; border: 1.5px dashed #7A5A1F; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<b style="font-family: 'IBM Plex Mono', monospace; font-size: 16px">media_resources</b><span style="color: #7A5A1F; font-weight: 600">Tambahan usulan</span>
+<div style="font-family: 'IBM Plex Mono', monospace; border-top: 1px solid #E9DEC9; padding-top: 8px">id uuid PK<br>chapter_id → learning_materials<br>kind video | gambar<br>title, description text<br>url text (kosong = slot)<br>source_credit text<br>updated_by → profiles</div>
+<span style="color: #6A5F54">Slot video yang diisi guru; gambar selalu membawa keterangan sumber.</span>
+</div>
+
+</div>
+<div style="font-size: 14px; line-height: 22px; color: #6A5F54">Badge tidak butuh tabel sendiri: dihitung dari learning_progress, quiz_attempts, dan game_scores lewat satu view. Bila nanti badge perlu diberikan manual oleh guru, baru ditambah tabel student_badges.</div>
+</section>
+
+<!-- RLS -->
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.14em; color: #7A5A1F">04</span><h2 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 34px; font-weight: 600">Kebijakan akses (RLS)</h2></div>
+<div style="background: #FCF8F1; border: 1px solid #DCCBAE; border-radius: 16px; overflow: hidden; font-size: 14px; line-height: 21px">
+<div style="display: grid; grid-template-columns: 1.4fr 2.6fr 2.6fr; background: #1A2747; color: #F6EFE3; font-size: 13px; font-weight: 600"><div style="padding: 14px 20px">Tabel</div><div style="padding: 14px 20px">Siswa</div><div style="padding: 14px 20px">Guru</div></div>
+<div style="display: grid; grid-template-columns: 1.4fr 2.6fr 2.6fr; border-top: 1px solid #E7DECB"><div style="padding: 12px 20px; font-family: 'IBM Plex Mono', monospace">profiles</div><div style="padding: 12px 20px">Baca &amp; ubah nama sendiri. Tidak bisa mengubah role.</div><div style="padding: 12px 20px">Baca profil siswa di kelas yang ia ampu. Role hanya diubah admin.</div></div>
+<div style="display: grid; grid-template-columns: 1.4fr 2.6fr 2.6fr; border-top: 1px solid #E7DECB; background: #FBF8F2"><div style="padding: 12px 20px; font-family: 'IBM Plex Mono', monospace">learning_materials, games, media_resources</div><div style="padding: 12px 20px">Baca yang sudah dipublikasikan.</div><div style="padding: 12px 20px">Baca semua; ubah materi dan isi slot video.</div></div>
+<div style="display: grid; grid-template-columns: 1.4fr 2.6fr 2.6fr; border-top: 1px solid #E7DECB"><div style="padding: 12px 20px; font-family: 'IBM Plex Mono', monospace">quizzes, quiz_questions</div><div style="padding: 12px 20px">Baca soal hanya dari kuis yang dibuka untuk kelasnya.</div><div style="padding: 12px 20px">Kelola penuh.</div></div>
+<div style="display: grid; grid-template-columns: 1.4fr 2.6fr 2.6fr; border-top: 1px solid #E7DECB; background: #FBF8F2"><div style="padding: 12px 20px; font-family: 'IBM Plex Mono', monospace">quiz_answer_keys</div><div style="padding: 12px 20px; color: #A3432A; font-weight: 600">Tidak ada akses.</div><div style="padding: 12px 20px">Baca &amp; ubah.</div></div>
+<div style="display: grid; grid-template-columns: 1.4fr 2.6fr 2.6fr; border-top: 1px solid #E7DECB"><div style="padding: 12px 20px; font-family: 'IBM Plex Mono', monospace">class_activities</div><div style="padding: 12px 20px">Baca aktivitas kelasnya yang berstatus dibuka atau ditutup.</div><div style="padding: 12px 20px">Kelola aktivitas untuk kelas yang ia ampu.</div></div>
+<div style="display: grid; grid-template-columns: 1.4fr 2.6fr 2.6fr; border-top: 1px solid #E7DECB; background: #FBF8F2"><div style="padding: 12px 20px; font-family: 'IBM Plex Mono', monospace">quiz_attempts</div><div style="padding: 12px 20px">Kirim jawaban lewat fungsi submit_quiz (dinilai di server); baca hasil sendiri.</div><div style="padding: 12px 20px">Baca hasil siswa di kelasnya.</div></div>
+<div style="display: grid; grid-template-columns: 1.4fr 2.6fr 2.6fr; border-top: 1px solid #E7DECB"><div style="padding: 12px 20px; font-family: 'IBM Plex Mono', monospace">learning_progress, game_scores</div><div style="padding: 12px 20px">Tulis &amp; baca milik sendiri.</div><div style="padding: 12px 20px">Baca milik siswa di kelasnya.</div></div>
+</div>
+</section>
+
+<!-- TAHAPAN -->
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.14em; color: #7A5A1F">05</span><h2 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 34px; font-weight: 600">Tahapan kerja</h2></div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px">
+<li style="background: #D2A256; color: #1A2747; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; font-weight: 500">TAHAP 1 · SEKARANG</span><b style="font-size: 17px">Arsitektur informasi</b><span style="font-size: 14px; line-height: 21px">Konsep, sitemap, alur, rancangan dashboard, rencana data.</span></li>
+<li style="background: #FCF8F1; border: 1px solid #DCCBAE; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #7A5A1F">TAHAP 2</span><b style="font-size: 17px">Desain UI/UX</b><span style="font-size: 14px; line-height: 21px; color: #6A5F54">Landing, login, registrasi, Learning Center, timeline, peta, kuis, game.</span></li>
+<li style="background: #FCF8F1; border: 1px solid #DCCBAE; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #7A5A1F">TAHAP 3</span><b style="font-size: 17px">Prototipe interaktif</b><span style="font-size: 14px; line-height: 21px; color: #6A5F54">Layar bisa diklik, kuis dan game berjalan dengan data lokal.</span></li>
+<li style="background: #FCF8F1; border: 1px solid #DCCBAE; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #7A5A1F">TAHAP 4</span><b style="font-size: 17px">Implementasi</b><span style="font-size: 14px; line-height: 21px; color: #6A5F54">Repositori Next.js, migrasi SQL, RLS, auth, penyimpanan progres.</span></li>
+<li style="background: #FCF8F1; border: 1px solid #DCCBAE; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #7A5A1F">TAHAP 5</span><b style="font-size: 17px">Quality assurance</b><span style="font-size: 14px; line-height: 21px; color: #6A5F54">Uji tautan, tombol, timeline, isi vs sumber, hak akses, responsif.</span></li>
+</ol>
+</section>
+
+</div>
+</body>
+</html>
