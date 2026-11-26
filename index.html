@@ -8,47 +8,61 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
+:root{
+  color-scheme:light;
+  --ink:#17243B;
+  --muted:#53647C;
+  --navy:#172B4D;
+  --blue:#315CE8;
+  --blue-dark:#2447BE;
+  --teal:#087F8C;
+  --yellow:#FFD166;
+  --coral:#F47C68;
+  --paper:#F3F7FC;
+  --surface:#FFFFFF;
+  --line:#D9E3F0;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#F6EFE3;color:#2B2520;font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.6}
-a{color:#2E4F95}a:hover{color:#1A2747}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.6}
+a{color:var(--blue-dark)}a:hover{color:var(--teal)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header{background:#1A2747;color:#F6EFE3;padding:64px 0 56px;position:relative;overflow:hidden}
-header .wrap{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between}
-.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;color:#D2A256;text-transform:uppercase}
+header{background:linear-gradient(120deg,var(--navy) 0%,#234B86 58%,#176D83 100%);color:#fff;padding:64px 0 56px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-130px;top:-210px;box-shadow:0 0 0 38px rgba(255,255,255,.04),0 0 0 78px rgba(255,255,255,.035)}
+header .wrap{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;color:var(--yellow);text-transform:uppercase}
 h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:14px 0 12px}
-.tagline{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(20px,3vw,26px);color:#DCCBAE;margin:0}
-.intro{max-width:620px;color:#DCCBAE;margin:16px 0 0}
-.logo{flex-shrink:0}
-.notice{margin:-28px auto 0;position:relative;background:#FCF8F1;border:1.5px dashed #7A5A1F;border-radius:16px;padding:18px 22px;font-size:15px;max-width:1072px}
-.notice b{color:#7A5A1F}
+.tagline{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(20px,3vw,26px);color:#DDEAFF;margin:0}
+.intro{max-width:620px;color:#E2ECFA;margin:16px 0 0}
+.logo{flex-shrink:0;filter:drop-shadow(0 8px 18px rgba(0,0,0,.12))}
+.notice{margin:-28px auto 0;position:relative;background:#FFF8E5;border:1px solid #F3D889;border-left:5px solid #EBAF32;border-radius:16px;padding:18px 22px;font-size:15px;max-width:1072px;box-shadow:0 8px 24px rgba(23,43,77,.06)}
+.notice b{color:#75500A}
 section{padding:40px 0 8px}
 .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
-.sec-no{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.14em;color:#7A5A1F}
+.sec-no{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.14em;color:var(--teal);font-weight:500}
 h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:clamp(24px,3.4vw,32px);margin:0;line-height:1.2}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.card{display:flex;flex-direction:column;gap:6px;background:#FCF8F1;border:1px solid #DCCBAE;border-radius:16px;padding:22px 24px;text-decoration:none;color:#2B2520;min-height:140px;transition:border-color .15s,transform .15s}
-.card:hover{border-color:#2E4F95;transform:translateY(-2px);color:#2B2520}
-.card:focus-visible{outline:3px solid #2E4F95;outline-offset:3px}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;text-decoration:none;color:var(--ink);min-height:140px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;box-shadow:0 4px 14px rgba(23,43,77,.035)}
+.card:hover{border-color:#9BB1FF;transform:translateY(-3px);color:var(--ink);box-shadow:0 12px 24px rgba(49,92,232,.12)}
+.card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .card b{font-size:18px;line-height:1.3}
-.card span{font-size:14px;color:#6A5F54}
-.card .go{margin-top:auto;font-weight:700;color:#2E4F95;font-size:14px}
-
-
-footer{padding:48px 0 56px;color:#6A5F54;font-size:14px}
+.card span{font-size:14px;color:var(--muted)}
+.card .go{margin-top:auto;font-weight:700;color:var(--blue-dark);font-size:14px}
+footer{padding:48px 0 56px;color:var(--muted);font-size:14px}
+footer a{font-weight:600}
 @media (prefers-reduced-motion: reduce){.card{transition:none}.card:hover{transform:none}}
+@media (max-width:600px){header{padding:48px 0 44px}.logo{width:128px;height:128px}.wrap{padding-left:20px;padding-right:20px}.card{padding:20px;min-height:132px}}
 </style>
 </head>
 <body>
-
 <header>
 <div class="wrap">
 <div>
 <div class="eyebrow">Tahap 1 · Rancangan untuk disetujui</div>
 <h1>Abbasiyah<br>Learning Hub</h1>
 <p class="tagline">“Menjelajahi Sejarah, Menghidupkan Peradaban.”</p>
-<p class="intro">Platform pembelajaran Sejarah Peradaban Islam: Era Dinasti Abbasiyah untuk guru dan siswa kelas VIII SMP. Halaman ini memuat delapan papan rancangan awal: konsep, sumber, arsitektur informasi, dashboard, dan rencana teknis.</p>
+<p class="intro">Platform pembelajaran Sejarah Peradaban Islam: Era Dinasti Abbasiyah untuk guru dan siswa kelas VIII SMP. Halaman ini memuat delapan papan rancangan awal: konsep, sumber, arsitektur, alur pengguna, dashboard, dan teknologi.</p>
 </div>
-<svg class="logo" role="img" aria-label="Logo: denah kota bundar dengan empat gerbang" width="200" height="200" viewBox="0 0 200 200" fill="none" stroke="#D2A256" stroke-width="2.5" stroke-linecap="round">
+<svg class="logo" role="img" aria-label="Logo: denah kota bundar dengan empat gerbang" width="200" height="200" viewBox="0 0 200 200" fill="none" stroke="#FFD166" stroke-width="2.5" stroke-linecap="round">
 <path d="M151.7 171.2 A88 88 0 0 1 48.3 171.2"></path>
 <path d="M28.8 151.7 A88 88 0 0 1 28.8 48.3"></path>
 <path d="M48.3 28.8 A88 88 0 0 1 151.7 28.8"></path>
@@ -56,22 +70,19 @@ footer{padding:48px 0 56px;color:#6A5F54;font-size:14px}
 <circle cx="100" cy="100" r="60" stroke-width="1.5" stroke-dasharray="3 5"></circle>
 <circle cx="100" cy="100" r="30"></circle>
 <path d="M121.2 121.2 L167.9 167.9 M78.8 121.2 L32.1 167.9 M78.8 78.8 L32.1 32.1 M121.2 78.8 L167.9 32.1" stroke-width="1.5"></path>
-<circle cx="100" cy="100" r="8" fill="#D2A256" stroke="none"></circle>
+<circle cx="100" cy="100" r="8" fill="#FFD166" stroke="none"></circle>
 </svg>
 </div>
 </header>
-
 <main class="wrap">
-<p class="notice"><b>Pratinjau rancangan, belum platform yang berfungsi.</b> Tombol di papan dashboard masih statis dan angkanya data contoh. Login, kuis, game, dan penyimpanan progres dibangun pada Tahap 3–4 (Next.js + Supabase).</p>
-
+<p class="notice"><b>Pratinjau rancangan, belum platform yang berfungsi.</b> Tombol di papan dashboard masih statis dan angkanya data contoh. Login, kuis, game, dan penyimpanan progres dibangun pada tahap berikutnya.</p>
 <section aria-labelledby="s1">
 <div class="sec-head"><span class="sec-no">01</span><h2 id="s1">Konsep &amp; sumber</h2></div>
 <div class="grid">
-<a class="card" href="papan/konsep-desain.html"><b>Konsep Desain</b><span>Logo, prinsip desain, palet Tembikar Basra, tipografi, dan komponen inti.</span><span class="go">Buka papan →</span></a>
+<a class="card" href="papan/konsep-desain.html"><b>Konsep Desain</b><span>Logo, prinsip desain, palet warna, tipografi, dan komponen inti.</span><span class="go">Buka papan →</span></a>
 <a class="card" href="papan/audit-sumber.html"><b>Peta Materi &amp; Audit Sumber</b><span>Timeline dicocokkan dengan artikel utama, cakupan tiap bab, dan klaim yang perlu ditinjau.</span><span class="go">Buka papan →</span></a>
 </div>
 </section>
-
 <section aria-labelledby="s2">
 <div class="sec-head"><span class="sec-no">02</span><h2 id="s2">Sitemap &amp; user flow</h2></div>
 <div class="grid">
@@ -79,7 +90,6 @@ footer{padding:48px 0 56px;color:#6A5F54;font-size:14px}
 <a class="card" href="papan/user-flow.html"><b>User Flow Guru &amp; Siswa</b><span>Dua jalur pengguna, lajur sistem, dan hubungan kedua dashboard.</span><span class="go">Buka papan →</span></a>
 </div>
 </section>
-
 <section aria-labelledby="s3">
 <div class="sec-head"><span class="sec-no">03</span><h2 id="s3">Rancangan dashboard</h2></div>
 <div class="grid">
@@ -88,7 +98,6 @@ footer{padding:48px 0 56px;color:#6A5F54;font-size:14px}
 <a class="card" href="papan/dashboard-siswa-ponsel.html"><b>Dashboard Siswa di ponsel</b><span>Versi layar kecil dengan menu bawah.</span><span class="go">Buka papan →</span></a>
 </div>
 </section>
-
 <section aria-labelledby="s4">
 <div class="sec-head"><span class="sec-no">04</span><h2 id="s4">Teknologi &amp; database</h2></div>
 <div class="grid">
@@ -96,10 +105,8 @@ footer{padding:48px 0 56px;color:#6A5F54;font-size:14px}
 </div>
 </section>
 </main>
-
 <footer>
-<div class="wrap">Sumber materi utama: <a href="https://irmaalhanaah.wordpress.com/2017/03/11/sejarah-peradaban-islam-dinasti-abbasiyah/">“Sejarah Peradaban Islam: Dinasti Abbasiyah”</a>. Rancangan versi 26 November 2026.</div>
+<div class="wrap">Sumber materi utama: <a href="https://irmaalhanaah.wordpress.com/2017/03/11/sejarah-peradaban-islam-dinasti-abbasiyah/">“Sejarah Peradaban Islam: Dinasti Abbasiyah”</a>. Rancangan untuk pembelajaran kelas VIII SMP.</div>
 </footer>
-
 </body>
 </html>
